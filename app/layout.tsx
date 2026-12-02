@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/json-ld";
+import TrackBeacon from "@/components/TrackBeacon";
 import {
   SITE_URL,
   SITE_NAME,
@@ -105,6 +106,7 @@ export default function RootLayout({
             ],
           }}
         />
+        <TrackBeacon />
         {children}
       </body>
     </html>
