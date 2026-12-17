@@ -43,8 +43,8 @@
   --game-radius-lg:   18px;
   --game-radius-pill: 9999px;
 
-  /* Type stack */
-  --font-arcade:   "Anton", "Impact", system-ui, sans-serif;
+  /* Type stack — Anton loaded via next/font as --font-anton */
+  --font-arcade:   var(--font-anton), "Anton", "Impact", system-ui, sans-serif;
   --font-ui:       "Geist", system-ui, -apple-system, sans-serif;
 }
 

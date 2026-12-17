@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getSessionPlayer } from '@/lib/auth';
 import { JsonLd } from '@/components/json-ld';
+import { PixelStatPill } from '@/components/games';
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from '@/lib/seo';
 
 export const metadata: Metadata = {
@@ -31,6 +33,14 @@ const FAQ: { q: string; a: string }[] = [
   },
 ];
 
+const WEAPONS: { label: string; value: string; tone: 'accent' | 'accent-2' | 'warning' | 'info' | 'danger' }[] = [
+  { label: 'SPIT BOMB', value: 'BOUNCE', tone: 'accent' },
+  { label: 'MORTAR', value: 'HIGH ARC', tone: 'warning' },
+  { label: 'MISSILE', value: 'FAST', tone: 'info' },
+  { label: 'AIR STRIKE', value: 'MARK', tone: 'accent-2' },
+  { label: 'CLUSTER', value: '×3', tone: 'danger' },
+];
+
 // Button styles mirror NeonButton (games/NeonButton.tsx) — kept inline here
 // because we need Link semantics, not a <button>.
 const neonBase =
@@ -46,6 +56,26 @@ const neonSecondary =
   'shadow-[0_0_30px_color-mix(in_oklab,var(--game-accent-2)_45%,transparent)]';
 const neonGhost =
   'h-12 px-6 text-sm tracking-[4px] text-game-ink bg-transparent border border-game-border-strong hover:bg-game-surface hover:border-game-accent/60';
+
+const modeChip =
+  'inline-flex items-center justify-center min-h-11 px-3 rounded-game-sm border border-game-border-strong ' +
+  'bg-game-surface/90 font-mono text-[10px] font-bold uppercase tracking-[2px] text-game-ink-muted ' +
+  'hover:text-game-ink hover:border-game-accent/70 hover:shadow-game-glow-sm transition-colors';
+
+function ArcadeHeading({ children }: { children: ReactNode }) {
+  return (
+    <h2
+      className="text-center text-[22px] font-black uppercase text-game-ink"
+      style={{
+        fontFamily: 'var(--font-arcade)',
+        letterSpacing: '0.08em',
+        textShadow: '0 0 24px color-mix(in oklab, var(--game-accent) 35%, transparent)',
+      }}
+    >
+      {children}
+    </h2>
+  );
+}
 
 export default async function Home() {
   const player = await getSessionPlayer();
@@ -115,7 +145,7 @@ export default async function Home() {
       </div>
 
       {/* Foreground content positioned below the hero */}
-      <div className="relative z-10 flex flex-col items-center mt-[44vh] sm:mt-[46vh]">
+      <div className="relative z-10 flex flex-col items-center mt-[44vh] sm:mt-[46vh] w-full max-w-md">
         <div className="text-[10px] tracking-[6px] font-mono text-game-ink-faint uppercase mb-4">
           early alpha · spit happens
         </div>
@@ -148,50 +178,141 @@ export default async function Home() {
           </div>
         )}
 
-        <div className="mt-8 mb-4 text-[9px] text-game-ink-faint">spitwars.com</div>
+        <div className="mt-8 mb-2 text-[9px] text-game-ink-faint tracking-[4px] uppercase">spitwars.com</div>
 
-        {/* SSR factual content — readable by crawlers and LLMs without JS.
-            Lead ~120 words target primary query "Spit Wars" + artillery/llama terms. */}
-        <section className="w-full max-w-md mt-2 mb-10 text-left">
-          <h2 className="text-sm font-mono font-bold tracking-[3px] uppercase text-game-accent">
-            About Spit Wars
-          </h2>
-          <p className="mt-2 text-xs leading-relaxed text-game-ink-muted">
-            Spit Wars is a free turn-based llama artillery browser game where
-            rival teams of llamas and alpacas take turns lobbing spit bombs,
-            mortars, missiles, cluster shots and air strikes across destructible
-            terrain. Every shot accounts for wind, angle and power — one
-            well-aimed spit can carve the map and leave the other herd eating
-            grass. Spit Wars runs entirely in your phone or desktop browser: no
-            download, no install, no paywall. Play{' '}
-            <Link href="/game" className="text-game-accent hover:underline">
-              solo against AI
-            </Link>
-            , pass-and-play on one device, or{' '}
-            <Link href="/online" className="text-game-accent hover:underline">
-              battle a friend online
-            </Link>{' '}
-            with a shared room code. Pick your weapon, read the wind, climb the{' '}
-            <Link href="/leaderboard" className="text-game-accent hover:underline">
-              Spit Wars leaderboard
-            </Link>
-            , and spit your way to victory in this casual turn-based artillery
-            duel made for quick matches and sticky rivalries.
+        {/* Arcade briefing — same SEO facts, HUD chrome instead of essay layout. */}
+        <section className="w-full mt-4 mb-12">
+          <div
+            className="h-px w-full mb-6"
+            style={{
+              background:
+                'linear-gradient(90deg, var(--game-accent), transparent 45%, transparent 55%, var(--game-accent-2))',
+            }}
+          />
+
+          <ArcadeHeading>How to spit</ArcadeHeading>
+          <p className="mt-1 text-center font-mono text-[9px] tracking-[4px] uppercase text-game-ink-faint">
+            mission brief · free browser game
           </p>
 
-          <h2 className="mt-6 text-sm font-mono font-bold tracking-[3px] uppercase text-game-accent">
-            FAQ
-          </h2>
-          <dl className="mt-2 space-y-3">
-            {FAQ.map((f) => (
-              <div key={f.q}>
-                <dt className="text-xs font-bold text-game-ink">{f.q}</dt>
-                <dd className="mt-1 text-xs leading-relaxed text-game-ink-muted">
-                  {f.a}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="relative mt-4 rounded-game-md border border-game-border-strong bg-game-surface/90 overflow-hidden">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 opacity-[0.07]"
+              style={{
+                backgroundImage:
+                  'repeating-linear-gradient(0deg, transparent, transparent 2px, #000 3px)',
+              }}
+            />
+            <div
+              aria-hidden
+              className="absolute top-0 left-0 h-2 w-2 border-t-2 border-l-2 border-game-accent"
+            />
+            <div
+              aria-hidden
+              className="absolute top-0 right-0 h-2 w-2 border-t-2 border-r-2 border-game-accent-2"
+            />
+            <div
+              aria-hidden
+              className="absolute bottom-0 left-0 h-2 w-2 border-b-2 border-l-2 border-game-accent"
+            />
+            <div
+              aria-hidden
+              className="absolute bottom-0 right-0 h-2 w-2 border-b-2 border-r-2 border-game-accent-2"
+            />
+
+            <div className="relative z-10 p-4 space-y-3">
+              <p className="font-mono text-[11px] leading-relaxed text-game-ink-muted">
+                Spit Wars is a free turn-based llama artillery browser game where
+                rival teams of llamas and alpacas take turns lobbing spit bombs,
+                mortars, missiles, cluster shots and air strikes across
+                destructible terrain.
+              </p>
+              <p className="font-mono text-[11px] leading-relaxed text-game-ink-muted">
+                Every shot accounts for wind, angle and power — one well-aimed
+                spit can carve the map and leave the other herd eating grass. No
+                download, no install, no paywall. Play solo against AI,
+                pass-and-play on one device, or battle a friend online with a
+                shared room code. Pick your weapon, read the wind, climb the
+                Spit Wars leaderboard, and spit your way to victory in this
+                casual turn-based artillery duel made for quick matches and
+                sticky rivalries.
+              </p>
+            </div>
+          </div>
+
+          {/* Teams */}
+          <div className="mt-5 flex items-center justify-center gap-3">
+            <span
+              className="rounded-game-sm border border-game-accent/50 bg-game-accent/10 px-3 py-1.5 font-mono text-[11px] font-black tracking-[3px] text-game-accent shadow-game-glow-sm"
+            >
+              LLAMAS
+            </span>
+            <span className="font-mono text-[10px] tracking-[4px] text-game-ink-faint">VS</span>
+            <span
+              className="rounded-game-sm border border-game-accent-2/50 bg-game-accent-2/10 px-3 py-1.5 font-mono text-[11px] font-black tracking-[3px] text-game-accent-2"
+              style={{
+                boxShadow: '0 0 18px color-mix(in oklab, var(--game-accent-2) 40%, transparent)',
+              }}
+            >
+              ALPACAS
+            </span>
+          </div>
+
+          {/* Mode links — internal links with game-chip styling */}
+          <nav
+            aria-label="Play modes"
+            className="mt-5 flex flex-wrap items-center justify-center gap-2"
+          >
+            <Link href="/game" className={modeChip}>
+              Solo vs AI
+            </Link>
+            <Link href="/online" className={modeChip}>
+              Online duel
+            </Link>
+            <Link href="/leaderboard" className={modeChip}>
+              Spit Wars leaderboard
+            </Link>
+          </nav>
+
+          {/* Loadout */}
+          <div className="mt-8">
+            <ArcadeHeading>Loadout</ArcadeHeading>
+            <p className="mt-1 text-center font-mono text-[9px] tracking-[4px] uppercase text-game-ink-faint">
+              five weapons · pick your spit
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              {WEAPONS.map((w) => (
+                <PixelStatPill key={w.label} label={w.label} value={w.value} tone={w.tone} />
+              ))}
+            </div>
+          </div>
+
+          {/* Intel / FAQ */}
+          <div className="mt-8">
+            <ArcadeHeading>Intel</ArcadeHeading>
+            <p className="mt-1 text-center font-mono text-[9px] tracking-[4px] uppercase text-game-ink-faint">
+              faq · field notes
+            </p>
+            <dl className="mt-4 space-y-2">
+              {FAQ.map((f, i) => (
+                <div
+                  key={f.q}
+                  className="rounded-game-sm border border-game-border bg-game-bg/80 px-3 py-2.5"
+                >
+                  <dt className="font-mono text-[10px] font-bold uppercase tracking-[2px] text-game-accent">
+                    <span className="text-game-ink-faint mr-2">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    {f.q}
+                  </dt>
+                  <dd className="mt-1.5 font-mono text-[11px] leading-relaxed text-game-ink-muted">
+                    {f.a}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
       </div>
     </div>
