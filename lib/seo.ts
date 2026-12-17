@@ -7,11 +7,16 @@
 // serves 200s (no canonical-points-to-a-redirect penalty).
 export const SITE_URL = 'https://www.spitwars.com';
 export const SITE_NAME = 'Spit Wars';
-export const SITE_TAGLINE = 'Turn-based artillery llamas. Spit happens.';
+export const SITE_TAGLINE =
+  'Free turn-based llama artillery in your browser. Spit happens.';
+
+// Unique homepage / default title — brand first, then primary query terms.
+export const SITE_TITLE =
+  'Spit Wars — Free Turn-Based Llama Artillery Browser Game';
 
 // 150–160 char description reused across root metadata, OG and JSON-LD.
 export const SITE_DESCRIPTION =
-  'Spit Wars is a free turn-based artillery game where llamas and alpacas lob spit, mortars and missiles across destructible terrain. Play solo, vs AI, or online.';
+  'Spit Wars is a free turn-based llama artillery browser game. Aim spit, mortars and missiles across destructible terrain — play solo, vs AI, or online with friends.';
 
 export const ORG_NAME = 'Bot & Botty';
 export const ORG_URL = 'https://botandbotty.com';

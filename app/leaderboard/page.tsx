@@ -119,17 +119,19 @@ export default async function LeaderboardPage() {
           </div>
         )}
 
-        {/* Nav */}
-        <div className="mt-8 flex gap-3 justify-center text-[10px]">
-          <Link href="/" className="text-gray-600 hover:text-gray-400">HOME</Link>
+        {/* Nav — descriptive anchors for internal linking back to Spit Wars home. */}
+        <div className="mt-8 flex flex-wrap gap-3 justify-center text-[10px]">
+          <Link href="/" className="text-gray-600 hover:text-gray-400">
+            Spit Wars home
+          </Link>
           <span className="text-gray-700">·</span>
-          <Link href="/game" className="text-gray-600 hover:text-gray-400">SOLO PLAY</Link>
-          {player && (
-            <>
-              <span className="text-gray-700">·</span>
-              <Link href="/online" className="text-gray-600 hover:text-gray-400">ONLINE</Link>
-            </>
-          )}
+          <Link href="/game" className="text-gray-600 hover:text-gray-400">
+            Play Spit Wars solo
+          </Link>
+          <span className="text-gray-700">·</span>
+          <Link href="/online" className="text-gray-600 hover:text-gray-400">
+            Play Spit Wars online
+          </Link>
         </div>
       </div>
     </div>

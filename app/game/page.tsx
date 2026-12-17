@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import GameClient from './game-client';
 
 export const metadata: Metadata = {
@@ -15,5 +16,21 @@ export const metadata: Metadata = {
 };
 
 export default function GamePage() {
-  return <GameClient />;
+  return (
+    <>
+      {/* SSR crawlable intro + internal link back to the homepage. */}
+      <nav className="sr-only" aria-label="Spit Wars">
+        <h1>Play Spit Wars solo</h1>
+        <p>
+          Spit Wars is a free turn-based llama artillery browser game. Aim spit
+          bombs, mortars and missiles across destructible terrain — battle the AI
+          or pass-and-play on one device.
+        </p>
+        <Link href="/">Spit Wars — free turn-based llama artillery game</Link>
+        <Link href="/online">Play Spit Wars online</Link>
+        <Link href="/leaderboard">Spit Wars leaderboard</Link>
+      </nav>
+      <GameClient />
+    </>
+  );
 }

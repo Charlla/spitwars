@@ -1,9 +1,9 @@
 # Spit Wars
 
-> Spit Wars is a free, turn-based artillery game where rival teams of llamas and
-> alpacas lob spit bombs, mortars and missiles across destructible terrain. Play
-> solo against AI, pass-and-play on one device, or battle a friend online. It runs
-> in any web browser — no download, no payment.
+> Spit Wars is a free turn-based llama artillery browser game where rival teams
+> of llamas and alpacas lob spit bombs, mortars and missiles across destructible
+> terrain. Play solo against AI, pass-and-play on one device, or battle a friend
+> online. It runs in any web browser — no download, no payment.
 
 ## What it is
 

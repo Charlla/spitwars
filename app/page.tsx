@@ -3,10 +3,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getSessionPlayer } from '@/lib/auth';
 import { JsonLd } from '@/components/json-ld';
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/seo';
+import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Spit Wars — Turn-Based Artillery Llamas',
+  title: { absolute: SITE_TITLE },
   description: SITE_DESCRIPTION,
   alternates: { canonical: '/' },
 };
@@ -89,7 +89,7 @@ export default async function Home() {
       />
 
       {/* Accessible / crawlable page title (the visual title is the hero art). */}
-      <h1 className="sr-only">Spit Wars — turn-based artillery llamas</h1>
+      <h1 className="sr-only">{SITE_TITLE}</h1>
 
       {/* Hero — AI-generated title art */}
       <div
@@ -105,7 +105,7 @@ export default async function Home() {
         >
           <Image
             src="/title-hero.png"
-            alt="Spitwars"
+            alt="Spit Wars — free turn-based llama artillery game"
             fill
             sizes="(max-width: 520px) 94vw, 520px"
             className="object-contain"
@@ -150,18 +150,33 @@ export default async function Home() {
 
         <div className="mt-8 mb-4 text-[9px] text-game-ink-faint">spitwars.com</div>
 
-        {/* SSR factual content — readable by crawlers and LLMs without JS. */}
+        {/* SSR factual content — readable by crawlers and LLMs without JS.
+            Lead ~120 words target primary query "Spit Wars" + artillery/llama terms. */}
         <section className="w-full max-w-md mt-2 mb-10 text-left">
           <h2 className="text-sm font-mono font-bold tracking-[3px] uppercase text-game-accent">
             About Spit Wars
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-game-ink-muted">
-            Spit Wars is a free, turn-based artillery game. Two teams — the
-            Llamas and the Alpacas — take turns aiming spit bombs, mortars,
-            missiles, cluster shots and air strikes across destructible terrain.
-            Account for wind and angle, line up the perfect shot, and reduce the
-            other herd to grass-eating regret. Play solo against AI, pass-and-play
-            on one device, or battle a friend online with a shared room code.
+            Spit Wars is a free turn-based llama artillery browser game where
+            rival teams of llamas and alpacas take turns lobbing spit bombs,
+            mortars, missiles, cluster shots and air strikes across destructible
+            terrain. Every shot accounts for wind, angle and power — one
+            well-aimed spit can carve the map and leave the other herd eating
+            grass. Spit Wars runs entirely in your phone or desktop browser: no
+            download, no install, no paywall. Play{' '}
+            <Link href="/game" className="text-game-accent hover:underline">
+              solo against AI
+            </Link>
+            , pass-and-play on one device, or{' '}
+            <Link href="/online" className="text-game-accent hover:underline">
+              battle a friend online
+            </Link>{' '}
+            with a shared room code. Pick your weapon, read the wind, climb the{' '}
+            <Link href="/leaderboard" className="text-game-accent hover:underline">
+              Spit Wars leaderboard
+            </Link>
+            , and spit your way to victory in this casual turn-based artillery
+            duel made for quick matches and sticky rivalries.
           </p>
 
           <h2 className="mt-6 text-sm font-mono font-bold tracking-[3px] uppercase text-game-accent">
