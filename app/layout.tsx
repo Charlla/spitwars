@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import type { Metadata, Viewport } from "next";
 import { Anton, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -115,6 +116,15 @@ export default function RootLayout({
         />
         <TrackBeacon />
         {children}
+        {/* CHAI report button. The key is a public app id, not a secret. */}
+        <Script
+          src="https://chai.botandbotty.com/api/intake/widget.js"
+          data-app="spitwars"
+          data-key="ik_bd0a7d206b5d285d65d57c87"
+          data-version={process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? ""}
+          data-hide="/game,/online"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
