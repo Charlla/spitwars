@@ -1235,14 +1235,24 @@ export function SpitWarsGameCanvas({ mode, aiPersonality, onQuit, onMainMenu, on
           title="PAUSED"
           onResume={() => { pausedRef.current = false; setMenuOpen(false) }}
           extra={
-            <NeonButton
-              variant="ghost"
-              size="md"
-              fullWidth
-              onClick={() => { setMenuOpen(false); setConfirmQuit('modeselect') }}
-            >
-              Mode Select
-            </NeonButton>
+            <>
+              <NeonButton
+                variant="ghost"
+                size="md"
+                fullWidth
+                onClick={() => { setMenuOpen(false); setConfirmQuit('modeselect') }}
+              >
+                Mode Select
+              </NeonButton>
+              <NeonButton
+                variant="ghost"
+                size="md"
+                fullWidth
+                onClick={() => (window as Window & { chaiReport?: { open: () => void } }).chaiReport?.open()}
+              >
+                Report a problem
+              </NeonButton>
+            </>
           }
           onQuit={() => { setMenuOpen(false); setConfirmQuit('mainmenu') }}
           quitLabel="Main Menu"

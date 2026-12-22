@@ -9,11 +9,11 @@ const nextConfig: NextConfig = {
     //   (no PayFast, no Sentry, no AI Gateway — games don't take money or LLM-gen)
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://chai.botandbotty.com",
       "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
       "font-src 'self' fonts.gstatic.com data:",
       "img-src 'self' data: blob: https:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://platform.botandbotty.com",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://platform.botandbotty.com https://chai.botandbotty.com",
       "frame-src 'self'",
       "base-uri 'self'",
       "form-action 'self'",
