@@ -1,10 +1,10 @@
+import Script from 'next/script';
 import type { Metadata, Viewport } from "next";
 import { Anton, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/json-ld";
 import TrackBeacon from "@/components/TrackBeacon";
 import {
-import Script from 'next/script';
   SITE_URL,
   SITE_NAME,
   SITE_TITLE,
